@@ -47,7 +47,7 @@ export function ActionBar({ id, actions }: { id: string; actions: PostAction[] }
         {has("cambios") && <button className={btnGhost} disabled={pending} onClick={() => setSheet("cambios")}>Pedir cambios</button>}
         {has("rechazar") && <button className={btnGhost} disabled={pending} onClick={() => setSheet("rechazar")}>Rechazar</button>}
         {has("pausar") && <button className={btnGhost} disabled={pending} onClick={() => run(() => pausePost(id))}>Pausar</button>}
-        {has("publicarAhora") && <button className={btnPrimary} disabled={pending} onClick={() => setSheet("ahora")}>Publicar ahora</button>}
+        {has("publicarAhora") && <button className={`${btnPrimary} col-span-2`} disabled={pending} onClick={() => setSheet("ahora")}>Publicar ahora</button>}
       </div>
 
       {sheet && (

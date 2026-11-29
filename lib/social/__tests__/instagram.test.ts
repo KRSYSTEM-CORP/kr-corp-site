@@ -57,7 +57,7 @@ describe("GraphClient", () => {
 
   it("error de Meta: mensaje claro y sin filtrar el token", async () => {
     const f = (async () => json({ error: { message: `Invalid OAuth access token ${TOKEN}`, code: 190 } }, 400)) as typeof fetch;
-    const err = await mk(f).publish("C").catch((e) => e as GraphError);
+    const err = (await mk(f).publish("C").catch((e) => e)) as GraphError;
     expect(err).toBeInstanceOf(GraphError);
     expect(err.message).toMatch(/token de Instagram venció/);
     expect(err.message).not.toContain(TOKEN);

@@ -109,3 +109,98 @@ model LoginAttempt {
   count       Int      @default(1)
   windowStart DateTime @default(now())
 }
+
+// ───────── Módulo «Redes» (Instagram @krpos_): aprobar desde el teléfono y publicar desde la nube ─────────
+
+enum SocialKind {
+  REEL
+  POST
+  CAROUSEL
+  STORY
+}
+
+enum SocialStatus {
+  BORRADOR
+  PENDIENTE // esperando la aprobación del dueño
+  APROBADO // aprobado: el cron lo publica cuando llegue su hora
+  PROGRAMADO // reservado (se trata igual que APROBADO)
+  PUBLICANDO
+  PUBLICADO
+  RECHAZADO
+  ERROR
+}
+
+enum SocialMediaKind {
+  IMAGE
+  VIDEO
+}
+
+model SocialPost {
+  id            String       @id @default(cuid())
+  kind          SocialKind
+  title         String
+  caption       String       @default("")
+  scheduledAt   DateTime // UTC; en pantalla se muestra en America/Caracas
+  status        SocialStatus @default(PENDIENTE)
+  rejectReason  String?
+  notes         String? // nota del dueño para el asistente («pedir cambios»)
+  externalId    String? // id del medio en Instagram
+  permalink     String?
+  publishedAt   DateTime?
+  attempts      Int          @default(0)
+  lastError     String?
+  pieceId       String       @unique // R-001, P-004, S-0003…
+  weekLabel     String?
+  simulated     Boolean      @default(false) // publicado en modo seco (no salió a Instagram)
+  containerId   String? // contenedor de Graph API en curso (reanudable)
+  nextAttemptAt DateTime? // espera entre reintentos
+  lockedAt      DateTime? // bloqueo del publicador
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  approvedBy    String?
+  approvedAt    DateTime?
+  media         SocialMedia[]
+  events        SocialEvent[]
+
+  @@index([status, scheduledAt])
+  @@index([scheduledAt])
+}
+
+model SocialMedia {
+  id          String          @id @default(cuid())
+  postId      String
+  post        SocialPost      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  order       Int
+  kind        SocialMediaKind
+  objectKey   String
+  publicUrl   String
+  mime        String
+  sizeBytes   Int
+  width       Int?
+  height      Int?
+  durationMs  Int?
+  sha256      String?
+  containerId String? // contenedor hijo (carrusel)
+  confirmedAt DateTime? // subida verificada con HEAD
+
+  @@unique([postId, order])
+}
+
+// Historial de cambios e intentos de publicación de cada pieza.
+model SocialEvent {
+  id     String     @id @default(cuid())
+  postId String
+  post   SocialPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  at     DateTime   @default(now())
+  actor  String // nombre del usuario, "asistente" o "publicador"
+  action String // ingest, aprobar, rechazar, cambios, pausar, editar, intento, publicado, error…
+  detail String?
+
+  @@index([postId, at])
+}
+
+// Parámetros del módulo (p. ej. "staffCanApprove" = "1").
+model SocialSetting {
+  key   String @id
+  value String
+}

@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/finanzas", label: "Finanzas" },
   { href: "/admin/contactos", label: "Base de datos de correos" },
   { href: "/admin/campanas", label: "Correos masivos" },
+  { href: "/admin/redes", label: "Redes (Instagram)" },
 ];
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {

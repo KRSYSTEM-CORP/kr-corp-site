@@ -19,9 +19,8 @@ const jsonLd = {
       publisher: { "@id": "https://krsystem-corp.com/#org" },
       description: "Punto de venta, inventario, caja, estadísticas y Asistente IA para negocios de Venezuela.",
       offers: [
-        plan("Emprende", "12.99", "Primer mes $9,99. Hasta 5 usuarios y 100 productos."),
-        plan("Pyme", "23.99", "Hasta 30 usuarios y 500 productos."),
-        plan("Corporativo", "44.99", "Usuarios y productos ilimitados."),
+        plan("Emprende", "12.99", "Primer mes $9,99. Hasta 5 usuarios, 500 productos, 20 créditos de IA y Contabilidad."),
+        plan("Pyme", "23.99", "Usuarios y productos ilimitados y 100 créditos de IA."),
       ],
     },
   ],

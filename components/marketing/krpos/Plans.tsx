@@ -3,8 +3,8 @@ import { Reveal } from "@/components/marketing/Reveal";
 const SIGNUP = "https://krpos.krsystem-corp.com/signup";
 
 const PLANS = [
-  { name: "Emprende", price: "$12,99", first: "$9,99", note: "luego $12,99 al mes", tag: "Todo el sistema para empezar", items: ["Todos los módulos, Contabilidad incluida", "Hasta 5 usuarios (perfiles de trabajadores)", "Hasta 500 productos", "20 créditos de Asistente IA al mes", "Learning y 1 sucursal"], featured: false },
-  { name: "Pyme", price: "$23,99", note: "por mes", first: null, tag: "Sin límites para crecer", items: ["Todo lo de Emprende", "Usuarios ilimitados", "Productos ilimitados", "100 créditos de Asistente IA al mes", "Sucursales sin límite"], featured: true },
+  { name: "Emprende", price: "$12,99", first: "$9,99", note: "luego $12,99 al mes", tag: "Todo lo que necesita tu negocio para vender y controlar, desde el día uno", items: ["Punto de venta completo: cobra en Bs, $ y €, a crédito y también sin internet", "Inventario con alertas de stock bajo, unidades de medida (litros, kilos, piezas) y aumento de precios con un clic", "Compras, proveedores y cuentas por pagar", "Caja con apertura, cierre y Corte Z, y cuentas bancarias con el saldo de cada una", "Cuentas por cobrar, gastos, nómina y empleados", "Clientes, cotizaciones y promociones", "Reportes, estadísticas y estados de resultados", "Contabilidad incluida: libro de impuestos con IVA", "Asistente IA con 20 créditos al mes y videos de aprendizaje", "Hasta 5 usuarios, 500 productos y 1 sucursal"], featured: false },
+  { name: "Pyme", price: "$23,99", note: "por mes", first: null, tag: "Sin límites para crecer: todo tu equipo, todo tu inventario, todas tus sedes", items: ["Todo lo de Emprende, y además:", "Usuarios ilimitados: suma a todo tu equipo con su propio acceso y permisos", "Productos ilimitados: sin tope en tu inventario", "Sucursales ilimitadas, cada una con su inventario y su caja, y traspasos entre sedes", "Asistente IA con 100 créditos al mes: 5 veces más para consultar tus números", "Vista de todas tus sedes en un solo lugar: ventas, ganancia y pedidos"], featured: true },
 ];
 
 export function Plans() {
